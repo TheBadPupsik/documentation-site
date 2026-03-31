@@ -1,17 +1,35 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import MainPage from './y/MainPage/MainPage';
+import './App.css';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import Products from './y/Products/Products';
+import products from './data/products.json';
+import ProductPage from './y/Products/ProductsPage';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+function loader({ params }) {
+    const product = products.find(e => String(e.id) === params.productId);
+    return product;
+}
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+const router = createBrowserRouter([
+    {
+        path: '/',
+        element: <MainPage />,
+        children: [
+            {
+                path: 'products',
+                element: <Products />,
+            },
+            {
+                path: 'products/:productId',
+                element: <ProductPage />,
+                loader: loader,
+            },
+        ],
+    },
+]);
+
+function App() {
+    return <RouterProvider router={router} />;
+}
+
+export default App;
